@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dad ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Caveat:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#7a1f2b;--saffron:#f4a23b;--cream:#fdf6e9;--ink:#3a2a24;--gold:#d4a24c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+section{min-height:100vh;padding:80px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.2rem);color:var(--maroon);text-align:center;margin-bottom:12px}
+.sub{text-align:center;opacity:.75;margin-bottom:44px;max-width:560px;line-height:1.6}
+.hidden{display:none}
+.btn{margin-top:36px;background:var(--maroon);color:var(--cream);border:none;padding:16px 34px;border-radius:40px;font-size:1.1rem;font-family:Poppins;cursor:pointer;box-shadow:0 10px 24px rgba(122,31,43,.3);transition:.3s}
+.btn:hover{transform:translateY(-3px);background:#8f2634}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- Ticket ---------- */
+#ticket-screen{background:radial-gradient(circle at top,#fff7e6,var(--cream))}
+.intro-line{font-family:Caveat;font-size:1.8rem;color:var(--maroon);margin-bottom:24px;text-align:center}
+.ticket{display:flex;max-width:640px;width:100%;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(122,31,43,.18);position:relative;overflow:hidden}
+.t-left{flex:1;padding:26px}
+.t-head{font-family:'Playfair Display';font-weight:800;color:var(--maroon);font-size:1.4rem;letter-spacing:1px;margin-bottom:18px;border-bottom:2px dashed #eadbc4;padding-bottom:12px}
+.t-row{display:flex;justify-content:space-between;gap:14px;margin-bottom:16px;align-items:center}
+.t-row small{display:block;font-size:.65rem;letter-spacing:2px;opacity:.55}
+.t-row b{font-size:.98rem}
+.arrow{font-size:1.6rem;color:var(--saffron)}
+.t-stub{width:130px;background:var(--maroon);color:var(--cream);padding:26px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:3px dashed var(--cream);text-align:center}
+.t-stub small{font-size:.65rem;letter-spacing:2px;opacity:.7}
+.barcode{width:80px;height:60px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--cream) 0 2px,transparent 2px 4px,var(--cream) 4px 7px,transparent 7px 9px)}
+.stamp{position:absolute;top:50%;left:42%;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4);border:4px solid #c0392b;color:#c0392b;font-weight:800;font-size:1.6rem;padding:6px 18px;border-radius:8px;letter-spacing:3px;opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.stamped .stamp{opacity:.85;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}
+@media(max-width:560px){.ticket{flex-direction:column}.t-stub{width:100%;border-left:none;border-top:3px dashed var(--cream);flex-direction:row;gap:16px;padding:16px}.barcode{margin-top:0;height:36px}}
+
+/* ---------- Journey ---------- */
+.track{position:relative;max-width:640px;width:100%;padding-left:64px}
+.track::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(to bottom,var(--maroon) 0 14px,transparent 14px 24px);border-radius:3px}
+.train{position:absolute;left:8px;top:0;font-size:2.2rem;z-index:2;transition:top .2s linear}
+.station{position:relative;background:#fff;border-radius:16px;padding:22px;margin-bottom:40px;box-shadow:0 8px 24px rgba(122,31,43,.1)}
+.station::before{content:"";position:absolute;left:-49px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--saffron);border:4px solid var(--cream);box-shadow:0 0 0 3px var(--maroon)}
+.board{display:inline-block;background:#f6d200;color:#111;font-weight:700;padding:5px 14px;border:2px solid #111;font-size:.9rem;letter-spacing:2px;text-transform:uppercase}
+.year{float:right;font-family:Caveat;font-size:1.4rem;color:var(--maroon)}
+.station p{margin-top:14px;line-height:1.7}
+.station img{width:100%;border-radius:12px;margin-top:14px;display:block}
+.station.home{background:var(--maroon);color:var(--cream)}
+.station.home .board{background:var(--saffron)}
+.station.home .year{color:var(--cream)}
+
+/* ---------- Lessons ---------- */
+#lessons{background:#fbefdc}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:780px;width:100%}
+.flip{perspective:900px;height:180px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.on .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:16px}
+.front{background:var(--maroon);color:var(--cream)}
+.front .ic{font-size:2.6rem}
+.front span{font-size:.8rem;opacity:.75;letter-spacing:1px}
+.back{background:#fff;transform:rotateY(180deg);font-family:Caveat;font-size:1.5rem;line-height:1.25;color:var(--maroon);border:2px dashed var(--gold)}
+.back small{font-family:Poppins;font-size:.7rem;letter-spacing:2px;opacity:.6;color:var(--ink)}
+
+/* ---------- Letters ---------- */
+.envelopes{display:flex;flex-wrap:wrap;gap:46px 30px;justify-content:center;max-width:820px}
+.env{width:170px;height:115px;background:#f3dfc1;position:relative;border-radius:6px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .3s}
+.env:hover{transform:translateY(-6px) rotate(-2deg)}
+.env::before{content:"";position:absolute;top:0;left:0;border-left:85px solid transparent;border-right:85px solid transparent;border-top:66px solid #e8cfa8}
+.seal{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:var(--maroon);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-weight:800;font-size:1.1rem;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.3s}
+.env.read .seal{background:var(--gold)}
+.env-label{position:absolute;bottom:-34px;width:100%;text-align:center;font-family:Caveat;font-size:1.5rem;color:var(--maroon)}
+.modal{position:fixed;inset:0;background:rgba(40,15,15,.6);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.modal.open{opacity:1;pointer-events:auto}
+.letter{background:#fffaf0 repeating-linear-gradient(transparent 0 33px,#ecd9c0 33px 34px);max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:40px 30px 30px;border-radius:8px;font-family:Caveat;font-size:1.6rem;line-height:34px;color:var(--ink);transform:translateY(30px) scale(.95);transition:.4s;position:relative;white-space:pre-line;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.modal.open .letter{transform:none}
+.close{position:absolute;top:8px;right:14px;font-size:1.6rem;cursor:pointer;background:none;border:none;color:var(--maroon)}
+
+/* ---------- Cake ---------- */
+#finale{background:radial-gradient(circle at center,#fff4e0,var(--cream))}
+.cake{display:flex;flex-direction:column;align-items:center;margin:20px 0 10px}
+.candles{display:flex;gap:22px;height:72px;align-items:flex-end;margin-bottom:-2px}
+.candle{width:14px;height:46px;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--saffron) 6px 12px);border-radius:3px;position:relative;cursor:pointer}
+.candle::after{content:"";position:absolute;inset:-26px -12px -6px}
+.flame{position:absolute;left:50%;top:-25px;width:15px;height:23px;transform:translateX(-50%);background:radial-gradient(circle at 50% 70%,#fff6a8,#ffb300 55%,#ff6a00);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:flick .15s infinite alternate;transition:opacity .3s;box-shadow:0 0 18px #ffb300}
+.candle.out .flame{opacity:0;animation:none}
+@keyframes flick{to{transform:translateX(-50%) scale(1.08,.92)}}
+.t1{width:190px;height:52px;background:#f8c8d0;border-radius:12px 12px 4px 4px;border-top:12px solid #fff}
+.t2{width:250px;height:64px;background:var(--maroon);border-radius:12px 12px 4px 4px;border-top:12px solid #f8c8d0}
+.plate{width:300px;height:14px;background:#e6d3b3;border-radius:50%}
+.hint{font-family:Caveat;font-size:1.5rem;color:var(--maroon);margin-top:16px}
+.final{text-align:center;max-width:620px;opacity:0;transform:translateY(20px);transition:1s}
+.final.show{opacity:1;transform:none}
+.final h1{font-family:'Playfair Display';font-size:clamp(2.4rem,8vw,4rem);color:var(--maroon);margin:20px 0 18px}
+.final p{line-height:1.8;font-size:1.05rem}
+.final .sign{font-family:Caveat;font-size:1.9rem;color:var(--maroon);margin-top:24px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+</head>
+<body>
+
+<!-- ============ TICKET ============ -->
+<section id="ticket-screen">
+  <div class="intro-line">Dad, you have a special train to catch today… 💛</div>
+  <div class="ticket" id="ticket">
+    <div class="t-left">
+      <div class="t-head">🚂 THE BIRTHDAY EXPRESS</div>
+      <div class="t-row"><div><small>FROM</small><b>Your kids &amp; Mom</b></div><div class="arrow">➜</div><div><small>TO</small><b>Dad ❤️</b></div></div>
+      <div class="t-row"><div><small>DATE</small><b>01 DEC 2026</b></div><div><small>CLASS</small><b>First Class, Forever</b></div></div>
+      <div class="t-row"><div><small>PASSENGERS</small><b>4 very full hearts</b></div><div><small>FARE</small><b>Already paid by you — every single day</b></div></div>
+    </div>
+    <div class="t-stub"><div><small>PNR</small><br><b>LOVE-DAD</b></div><div class="barcode"></div></div>
+    <div class="stamp">ALL ABOARD</div>
+  </div>
+  <button class="btn" onclick="board()">Board the train 🎫</button>
+</section>
+
+<main id="main" class="hidden">
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <h2 class="reveal">The Journeys You Gave Us</h2>
+  <p class="sub reveal">You showed us India, one trip at a time. Every station holds a memory we'll carry forever.</p>
+  <div class="track" id="track"><div class="train">🚆</div></div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <h2 class="reveal">Things You Taught Us</h2>
+  <p class="sub reveal">Tap each card. These are the lessons that no school could ever teach.</p>
+  <div class="lessons" id="lessonGrid"></div>
+</section>
+
+<!-- ============ LETTERS ============ -->
+<section id="letters">
+  <h2 class="reveal">Letters For You</h2>
+  <p class="sub reveal">We couldn't be there to say it in person, so we wrote it down. Open them one by one. 💌</p>
+  <div class="envelopes" id="envelopes"></div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section id="finale">
+  <h2 class="reveal">Make A Wish, Dad</h2>
+  <div class="cake reveal">
+    <div class="candles" id="candles"></div>
+    <div class="t1"></div><div class="t2"></div><div class="plate"></div>
+  </div>
+  <div class="hint" id="hint">Tap each candle to blow it out 🌬️</div>
+  <div class="final" id="final">
+    <h1>Happy Birthday, Dad!</h1>
+    <p>For every kilometre you drove, every sacrifice you never mentioned, every "yes" you said before we even finished asking — thank you.</p>
+    <p style="margin-top:14px">You gave us a beautiful life. We just wanted you to know: <b>you are the most important person in it.</b></p>
+    <div class="sign" id="signature"></div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeLetter()">
+  <div class="letter"><button class="close" onclick="closeLetter()">✕</button><div id="letterText"></div></div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================
+   ✏️ EDIT HERE — replace everything in [brackets]
+   ===================================================== */
+
+// Trips. Add or remove as many as you like.
+// photo: put the image in the same folder and write its file name, e.g. "goa.jpg" (or leave "")
+const stations = [
+  { place: "[Place 1]", year: "[Year]", memory: "[Write a memory from this trip — a funny moment, the food, something Dad did that you'll never forget.]", photo: "" },
+  { place: "[Place 2]", year: "[Year]", memory: "[Write a memory from this trip.]", photo: "" },
+  { place: "[Place 3]", year: "[Year]", memory: "[Write a memory from this trip.]", photo: "" },
+  { place: "[Place 4]", year: "[Year]", memory: "[Write a memory from this trip.]", photo: "" },
+  { place: "[Place 5]", year: "[Year]", memory: "[Write a memory from this trip.]", photo: "" },
+];
+// The last stop is always home:
+const homeStation = { place: "Home 🏠", year: "Always", memory: "Of all the places you took us, this is still our favourite — because you're there. Every journey was beautiful, but the best part was always travelling with you." };
+
+// Things he taught you. Change these to real ones!
+const lessons = [
+  { icon: "🗺️", text: "That the world is worth exploring" },
+  { icon: "💪", text: "That hard work always pays off" },
+  { icon: "🤝", text: "To be kind, even when no one is watching" },
+  { icon: "❤️", text: "What it means to put family first" },
+  { icon: "😂", text: "That laughing together fixes almost everything" },
+  { icon: "🌟", text: "To never stop learning" },
+];
+
+// The four letters. Keep the line breaks — they show up in the letter.
+const letters = [
+  { from: "[Sister's name]", text: `Dear Dad,
+
+[Your elder sister's note goes here.]
+
+Love,
+[Sister's name]` },
+
+  { from: "[Your name]", text: `Dear Dad,
+
+Happy Birthday! I wish I could be there today to give you a big hug, so I'm sending this little train to carry it to you instead.
+
+Thank you for everything you've done for us. You took us all over India and showed us so much of the world. Every trip taught us something new, and you taught us so many things along the way.
+
+You have always thought about us before your own needs. We only ever had to ask, and somehow it was there. I know now how hard you worked to make all of that look so easy. You gave us such a beautiful life and so much happiness.
+
+Didi, [brother's name] and I are so blessed to have you. Out of everyone in the world, I'm so glad you're our Dad. You are the best dad I could have ever asked for.
+
+I just want you to know how important you are to us. More than you'll ever know.
+
+Love you always,
+[Your name]` },
+
+  { from: "[Brother's name]", text: `Dear Dad,
+
+[Your younger brother's note goes here.]
+
+Love,
+[Brother's name]` },
+
+  { from: "Mom", text: `[Mom's note goes here.]
+
+— Mom` },
+];
+
+const signature = "With all our love — [Sister], [You], [Brother] & Mom";
+const candleCount = 5;
+
+/* ===================================================== */
+
+// Build journey
+const track = document.getElementById('track');
+[...stations, homeStation].forEach((s, i, arr) => {
+  const d = document.createElement('div');
+  d.className = 'station reveal' + (i === arr.length - 1 ? ' home' : '');
+  d.innerHTML = `<span class="board">${s.place}</span><span class="year">${s.year}</span>
+    ${s.photo ? `<img src="${s.photo}" alt="${s.place}">` : ''}<p>${s.memory}</p>`;
+  track.appendChild(d);
+});
+
+// Build lessons
+const grid = document.getElementById('lessonGrid');
+lessons.forEach(l => {
+  const f = document.createElement('div');
+  f.className = 'flip reveal';
+  f.innerHTML = `<div class="flip-inner"><div class="face front"><div class="ic">${l.icon}</div><span>TAP TO FLIP</span></div>
+    <div class="face back"><small>YOU TAUGHT US</small>${l.text}</div></div>`;
+  f.onclick = () => f.classList.toggle('on');
+  grid.appendChild(f);
+});
+
+// Build envelopes
+const envBox = document.getElementById('envelopes');
+letters.forEach(l => {
+  const e = document.createElement('div');
+  e.className = 'env reveal';
+  e.innerHTML = `<div class="seal">${l.from.replace(/[\[\]]/g,'').charAt(0).toUpperCase()}</div><div class="env-label">From ${l.from}</div>`;
+  e.onclick = () => { e.classList.add('read'); openLetter(l.text); };
+  envBox.appendChild(e);
+});
+function openLetter(t){ document.getElementById('letterText').textContent = t; document.getElementById('modal').classList.add('open'); }
+function closeLetter(){ document.getElementById('modal').classList.remove('open'); }
+
+// Build candles
+const cBox = document.getElementById('candles'); let lit = candleCount;
+for (let i = 0; i < candleCount; i++) {
+  const c = document.createElement('div');
+  c.className = 'candle'; c.innerHTML = '<div class="flame"></div>';
+  c.onclick = () => {
+    if (c.classList.contains('out')) return;
+    c.classList.add('out');
+    if (--lit === 0) {
+      document.getElementById('hint').style.display = 'none';
+      document.getElementById('final').classList.add('show');
+      confetti();
+    }
+  };
+  cBox.appendChild(c);
+}
+document.getElementById('signature').textContent = signature;
+
+// Boarding
+function board(){
+  document.getElementById('ticket').classList.add('stamped');
+  setTimeout(() => {
+    document.getElementById('main').classList.remove('hidden');
+    document.getElementById('journey').scrollIntoView();
+    observe();
+  }, 1100);
+}
+
+// Reveal on scroll
+function observe(){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+// Train follows scroll
+const train = document.querySelector('.train');
+window.addEventListener('scroll', () => {
+  const r = track.getBoundingClientRect();
+  let p = (innerHeight / 2 - r.top) / r.height;
+  p = Math.max(0, Math.min(1, p));
+  train.style.top = (p * (r.height - 40)) + 'px';
+});
+
+// Confetti
+function confetti(){
+  const c = document.getElementById('confetti'), x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#7a1f2b','#f4a23b','#d4a24c','#e85d75','#ffffff'];
+  const ps = Array.from({length: 200}, () => ({ x: Math.random()*c.width, y: -20 - Math.random()*c.height, r: 5 + Math.random()*6,
+    c: cols[Math.random()*5|0], s: 2 + Math.random()*3, a: Math.random()*6, w: .02 + Math.random()*.08 }));
+  let t = 0;
+  (function f(){
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.y += p.s; p.a += p.w; p.x += Math.sin(p.a); x.fillStyle = p.c; x.fillRect(p.x, p.y, p.r, p.r * .6); });
+    if (t++ < 450) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+</script>
+</body>
+</html>
